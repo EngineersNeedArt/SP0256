@@ -13,6 +13,11 @@
   --g-nasal: #3fb7b0; --g-stop: #f07167; --g-fricative: #f2a33a; --g-affricate: #e8c547; --g-pause: #6b7280;
 }
 * { box-sizing: border-box; }
+
+/* Links: from the orange palette, never browser blue/purple. Visited ones are a dimmer amber. */
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(242,163,58,.35); }
+a:visited { color: #c98a3d; border-bottom-color: rgba(201,138,61,.3); }
+a:hover, a:focus-visible { color: #ffbf66; border-bottom-color: currentColor; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -134,7 +139,8 @@ kbd {
 .word .rules div { white-space: pre; }
 
 footer { color: var(--muted); font-size: 12px; padding-bottom: 40px; }
-footer a { color: var(--muted); }
+footer a { color: var(--muted); border-bottom: 1px solid var(--line); }
+footer a:hover { color: var(--accent); }
 
 .status {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #2b303a; color: var(--text);
@@ -154,6 +160,7 @@ input[type=number] {
   position: absolute; right: 20px; top: 34px; font-size: 13px; color: var(--muted); text-decoration: none;
   border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
 }
+.history-link:visited { color: var(--muted); border-color: var(--line); }
 .history-link:hover { color: var(--accent); border-color: var(--accent); }
 html { scroll-behavior: smooth; }
 
@@ -164,15 +171,13 @@ html { scroll-behavior: smooth; }
 .history h2::before { content: "▸ "; color: var(--accent); }
 .history article p { color: #c9cdd4; margin: 0 0 14px; max-width: 68ch; }
 .history article b { color: var(--text); }
-.history a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(242,163,58,.35); }
-.history a:hover { border-bottom-color: var(--accent); }
 .history .about-samples { color: var(--muted); font-size: 13px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .further h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
 .further ul { list-style: none; padding: 0; margin: 0 0 20px; }
 .further li { margin-bottom: 9px; line-height: 1.35; }
 .further small { display: block; color: var(--muted); font-size: 12px; }
 .further small a { font-size: 12px; }
-footer { padding-top: 18px; }
+footer { padding-top: 18px; line-height: 1.7; }
 @media (max-width: 760px) {
   .history-inner { grid-template-columns: 1fr; gap: 10px; }
   .history-link { position: static; display: inline-block; margin-top: 10px; }
