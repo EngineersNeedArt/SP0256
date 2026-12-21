@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SP0256-AL2 Allophone Workbench</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header>
@@ -62,8 +62,14 @@
           <input id="rand-pitch" type="checkbox"> Random voice</label>
       </div>
       <div class="row opts">
-        <label>Crystal <input id="clock" type="range" min="0.6" max="1.4" step="0.01" value="1"> <output id="clock-out">3.12 MHz</output></label>
-        <label title="Crossfade length between voiced allophones, with pitch alignment. 0 = butt-joined, as before.">Smoothing <input id="smooth" type="range" min="0" max="40" step="1" value="20"> <output id="smooth-out">20 ms</output></label>
+        <label title="The chip's clock. Real SP0256s ran from a 3.12 MHz crystal; other speeds shift pitch and tempo together.">Crystal
+          <span class="slider"><input id="clock" type="range" min="0.6" max="1.4" step="0.01" value="1" data-default="1"><span class="tick" aria-hidden="true"></span></span>
+          <output id="clock-out">3.12 MHz</output></label>
+        <button id="clock-reset" class="reset" type="button" title="Back to the stock 3.12 MHz" hidden>↺ 3.12</button>
+        <label title="Crossfade length between voiced allophones, with pitch alignment. 0 = butt-joined.">Smoothing
+          <span class="slider"><input id="smooth" type="range" min="0" max="40" step="1" value="20" data-default="20"><span class="tick" aria-hidden="true"></span></span>
+          <output id="smooth-out">20 ms</output></label>
+        <button id="smooth-reset" class="reset" type="button" title="Back to the default 20 ms" hidden>↺ 20</button>
         <label><input id="filter" type="checkbox" checked> 5 kHz output filter</label>
       </div>
       <code id="bytes" class="bytes"></code>
@@ -151,6 +157,6 @@
   </footer>
 
   <div id="status" class="status">Loading samples…</div>
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

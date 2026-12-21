@@ -44,6 +44,17 @@ input[type=text] {
 input[type=text]:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 select { background: #111317; color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; font: inherit; }
 input[type=range] { accent-color: var(--accent); width: 140px; }
+
+/* Sliders with a default: a notch under the track marks it. Both defaults sit mid-range. */
+.slider { position: relative; display: inline-flex; align-items: center; }
+.slider .tick {
+  position: absolute; left: 50%; bottom: -5px; width: 2px; height: 6px; margin-left: -1px;
+  background: var(--accent); border-radius: 1px; opacity: .8; pointer-events: none;
+}
+button.reset {
+  padding: 2px 8px; font-size: 12px; font-family: var(--mono); color: var(--muted); margin-left: -10px;
+}
+button.reset:hover { color: var(--accent); border-color: var(--accent); }
 input[type=checkbox] { accent-color: var(--accent); }
 output { font-family: var(--mono); color: var(--text); min-width: 7ch; }
 

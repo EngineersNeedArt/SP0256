@@ -376,6 +376,27 @@ function renderBreakdown(words) {
 
 const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ---------- sliders with a default ----------
+// A notch marks the default (in the markup); while dragging, the thumb snaps to it when close,
+// like a detent; double-clicking the slider or pressing the ↺ button returns to it.
+function withDefault(id) {
+  const input = $(id);
+  const reset = $(`${id}-reset`);
+  const def = +input.dataset.default;
+  const zone = (+input.max - +input.min) * 0.03;
+  let dragging = false;
+  const set = v => { input.value = v; input.dispatchEvent(new Event('input')); };
+  input.addEventListener('pointerdown', () => { dragging = true; });
+  window.addEventListener('pointerup', () => { dragging = false; });
+  input.addEventListener('input', () => {
+    // Snap only for pointer drags: arrow keys must still be able to step off the default.
+    if (dragging && +input.value !== def && Math.abs(+input.value - def) < zone) input.value = def;
+    reset.hidden = +input.value === def;
+  });
+  input.addEventListener('dblclick', () => set(def));
+  reset.addEventListener('click', () => set(def));
+}
+
 // ---------- wiring ----------
 function wire() {
   $('play').addEventListener('click', playSeq);
@@ -387,6 +408,9 @@ function wire() {
   $('speak').addEventListener('click', speakText);
   $('text-in').addEventListener('keydown', e => { if (e.key === 'Enter') speakText(); });
 
+  // Must be registered before the sliders' own input handlers, so they see the snapped value.
+  withDefault('clock');
+  withDefault('smooth');
   $('clock').addEventListener('input', e => {
     engine.options.clock = +e.target.value;
     $('clock-out').textContent = (3.12 * engine.options.clock).toFixed(2) + ' MHz';
