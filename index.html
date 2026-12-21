@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SP0256-AL2 Allophone Workbench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SP0256-AL2 <span>Allophone Workbench</span></h1>
+    <a class="history-link" href="#history">History of the chip ↓</a>
+    <p class="sub">Stitch the chip's 64 allophones into speech, or type English and let the NRL letter-to-sound rules (the ones in the CTS256A-AL2) have a go.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="text-panel">
+      <h2>English → allophones</h2>
+      <div class="row">
+        <input id="text-in" type="text" spellcheck="false" value="Hello, I am a talking computer." aria-label="English text">
+        <button id="speak" class="primary">Speak</button>
+      </div>
+      <div class="row opts">
+        <label>Word gap
+          <select id="word-gap">
+            <option value="">none</option>
+            <option value="PA1">PA1 · 10 ms</option>
+            <option value="PA2" selected>PA2 · 30 ms</option>
+            <option value="PA3">PA3 · 50 ms</option>
+            <option value="PA4">PA4 · 100 ms</option>
+          </select>
+        </label>
+        <label><input id="closures" type="checkbox" checked> Pause before stops</label>
+        <span class="hint">Speak converts the text, loads it into the sequence below, and plays it.</span>
+      </div>
+      <div id="breakdown" class="breakdown"></div>
+    </section>
+
+    <section class="panel" id="seq-panel">
+      <h2>Sequence</h2>
+      <div id="sequence" class="sequence" tabindex="0" aria-label="Allophone sequence"></div>
+      <p class="hint seq-help"><b>Click</b> a token to select it, then click an allophone below to replace it ·
+        <b>click between</b> tokens to set the insert point · <b>drag</b> to reorder, or drag allophones in from below ·
+        keys: <kbd>←</kbd><kbd>→</kbd> select, <kbd>Delete</kbd> remove, <kbd>Alt</kbd>+<kbd>←</kbd><kbd>→</kbd> move, <kbd>Esc</kbd> deselect</p>
+      <div class="row">
+        <input id="seq-text" type="text" spellcheck="false" aria-label="Allophone codes" placeholder="e.g. HH1 EH LL AX OW PA4">
+      </div>
+      <div class="row buttons">
+        <button id="play" class="primary">▶ Play</button>
+        <button id="stop">■ Stop</button>
+        <button id="delete" title="Delete the selected token, or the one before the insert point">⌫ Delete</button>
+        <button id="clear">Clear</button>
+        <button id="download">Download WAV</button>
+        <button id="copy-bytes" title="Copy the chip addresses, e.g. to send to a real SP0256">Copy bytes</button>
+      </div>
+      <div class="row opts gibberish">
+        <button id="randomize" title="Insert random allophones at the insert point and play them">🎲 Gibberish</button>
+        <label>Count <input id="rand-n" type="number" min="1" max="99" value="14"></label>
+        <label title="Off: any allophone in any order. On: build syllable-ish words (consonant, vowel, maybe a consonant) with short gaps between them.">
+          <input id="rand-wordlike" type="checkbox" checked> Word-like</label>
+        <label title="Each press also picks a random crystal speed, for a different voice every time">
+          <input id="rand-pitch" type="checkbox"> Random voice</label>
+      </div>
+      <div class="row opts">
+        <label>Crystal <input id="clock" type="range" min="0.6" max="1.4" step="0.01" value="1"> <output id="clock-out">3.12 MHz</output></label>
+        <label title="Crossfade length between voiced allophones, with pitch alignment. 0 = butt-joined, as before.">Smoothing <input id="smooth" type="range" min="0" max="40" step="1" value="20"> <output id="smooth-out">20 ms</output></label>
+        <label><input id="filter" type="checkbox" checked> 5 kHz output filter</label>
+      </div>
+      <code id="bytes" class="bytes"></code>
+    </section>
+
+    <section class="panel" id="palette-panel">
+      <h2>Allophones <span class="hint">click to hear and insert (or replace the selected token) · shift-click to only hear · drag into the sequence</span></h2>
+      <div id="palette"></div>
+    </section>
+  </main>
+
+  <section id="history" class="history">
+    <div class="history-inner">
+      <article>
+        <h2>A little history</h2>
+        <p>In 1981 <a href="https://en.wikipedia.org/wiki/General_Instrument">General Instrument</a> introduced the
+          <a href="https://en.wikipedia.org/wiki/General_Instrument_SP0256">SP0256</a>, a single NMOS chip that talks.
+          It uses <a href="https://en.wikipedia.org/wiki/Linear_predictive_coding">linear predictive coding</a>:
+          a buzz or a hiss is shaped by a 12-pole digital filter, six 2-pole sections in a row, standing in
+          for the throat and mouth. Out comes 10 kHz audio, all from 2 KB of internal ROM.</p>
+        <p>The variants differ only in that ROM. Most spoke fixed phrases: the SP0256-012 in Mattel's
+          <a href="https://en.wikipedia.org/wiki/Intellivoice">Intellivoice</a> for the Intellivision, the -017 in a
+          Radio Shack talking clock, the -019 in the Odyssey² &ldquo;The Voice&rdquo;. The <b>AL2</b> held something
+          more general: 59 allophones and 5 pauses, the building blocks of any English word. RadioShack sold it as the
+          &ldquo;Narrator Speech Processor&rdquo; (catalog 276-1784), and it turned up in the
+          <a href="https://en.wikipedia.org/wiki/Currah">Currah</a> MicroSpeech for the ZX Spectrum, Tandy's
+          Speech/Sound Program Pak and magazine build-it-yourself projects for the VIC-20 and Atari.</p>
+        <p>The AL2 needs something to tell it which allophones to say. Its companion was the <b>CTS256A-AL2</b>
+          &ldquo;Code-to-Speech&rdquo; chip, a General Instrument microcontroller (a PIC7040, built on TI's TMS7000
+          core) whose ROM turns ASCII text into allophone addresses. It uses the US Naval Research Laboratory's 1976
+          letter-to-sound rules, the same rules behind the English box on this page, grown to about 430 rules, and an
+          optional EPROM could hold words the rules got wrong. Send it text over a serial line and the SP0256 talks.</p>
+        <p>In 1989 General Instrument spun off its chip division as
+          <a href="https://en.wikipedia.org/wiki/Microchip_Technology">Microchip Technology</a>, and the speech chips
+          were eventually discontinued. Genuine parts are scarce now, so people emulate them: in FPGAs, on drop-in
+          microcontroller boards and in software.</p>
+        <p class="about-samples">The sounds on this page are real: Sebastian Tomczak recorded every allophone straight
+          from an SP0256-AL2, without the usual output filter. Everything here is stitched from those recordings.</p>
+      </article>
+
+      <aside class="further">
+        <h3>Datasheets and documents</h3>
+        <ul>
+          <li><a href="https://bitsavers.mirrorservice.org/components/gi/speech/General_Instrument_-_SP0256A-AL2_datasheet_(Radio_Shack_276-1784)_-_Apr1984.pdf">SP0256A-AL2 datasheet</a>
+            <small>Radio Shack 276-1784 edition, 1984 (PDF, bitsavers)</small></li>
+          <li><a href="https://people.ece.cornell.edu/land/courses/ece4760/Speech/SPO256-AL2.pdf">SP0256-AL2 datasheet</a>
+            <small>another scan, with the allophone table (PDF, Cornell ECE 4760)</small></li>
+          <li><a href="https://archive.org/details/bitsavers_gispeechGe05DCTS256AAL2CodetoSpeechChipset10Dec198_3565008">AN-0505D: CTS256A-AL2 Code-to-Speech Chipset</a>
+            <small>General Instrument application note, 1986 (Internet Archive)</small></li>
+          <li><a href="https://apps.dtic.mil/sti/citations/ADA021929">NRL Report 7948: letter-to-sound rules</a>
+            <small>Elovitz, Johnson, McHugh &amp; Shore, 1976 (DTIC)</small></li>
+        </ul>
+        <h3>Background</h3>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/General_Instrument_SP0256">General Instrument SP0256</a> <small>Wikipedia</small></li>
+          <li><a href="https://en.wikipedia.org/wiki/Intellivoice">Intellivoice</a> <small>Wikipedia</small></li>
+          <li><a href="https://en.wikipedia.org/wiki/Linear_predictive_coding">Linear predictive coding</a> <small>Wikipedia</small></li>
+        </ul>
+        <h3>People still building with it</h3>
+        <ul>
+          <li><a href="https://github.com/GmEsoft/CTS256A-AL2">CTS256A-AL2 commented disassembly</a>
+            <small>the text-to-speech ROM, taken apart (GitHub)</small></li>
+          <li><a href="https://github.com/GmEsoft/SP0256_CTS256A-AL2">SP0256 + CTS256A-AL2 emulator</a> <small>GitHub</small></li>
+          <li><a href="https://www.smbaker.com/cts256a-al2-text-to-speech-board">A CTS256A-AL2 text-to-speech board</a>
+            <small>Scott Baker's build</small></li>
+          <li><a href="https://github.com/trcwm/Speech256">Speech256</a> <small>the SP0256 in an FPGA (GitHub)</small></li>
+          <li><a href="https://hackaday.com/2023/09/22/rp2040-emulator-brings-the-voice-of-the-80s-back-to-life">An RP2040 drop-in SP0256-AL2</a>
+            <small>Hackaday, 2023 (<a href="https://github.com/blackjetrock/pico-sp0256">code</a>)</small></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    Samples: <em>SP0256-AL2 Sample Pack</em> by Sebastian Tomczak, recorded from a real chip,
+    <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>
+    (see <a href="Allophones/Allophones.md">Allophones.md</a>).
+    Letter-to-sound rules: NRL Report 7948 (Elovitz et al., 1976).
+  </footer>
+
+  <div id="status" class="status">Loading samples…</div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
