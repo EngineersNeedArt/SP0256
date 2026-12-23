@@ -131,6 +131,8 @@ export const EXCEPTIONS = {
   HOUSE: 'HH AW S',
   MACHINE: 'M AX SH IY N',
   ERROR: 'EH R ER',
+  // Names. NG isn't the literal phoneme here, but on the chip it sounds better than NN1.
+  LAINE: 'L EY NG',
 };
 
 const ONES = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN',
